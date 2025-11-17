@@ -1,0 +1,125 @@
+@users = http://localhost:4000/api/users
+@auth = http://localhost:4000/api/auth
+@wishlists = http://localhost:4000/api/wishlists
+@pets = http://localhost:4000/api/pets
+
+###
+POST {{users}}
+Content-Type: application/json
+
+{
+    "name": "Lionel Messi",
+    "location": "Argentina",
+    "email": "lionel.messi@iteso.mx",
+    "password": "argentina"
+}
+
+###
+POST {{users}}
+Content-Type: application/json
+
+{
+    "name": "Cristiano Ronaldo",
+    "location": "Portugal",
+    "email": "cristiano.ronaldo@iteso.mx",
+    "password": "portugal"
+}
+
+###
+POST {{auth}}/login
+Content-Type: application/json
+
+{
+    "email": "lionel.messi@iteso.mx",
+    "password": "argentina"
+}
+
+###
+POST {{auth}}/login
+Content-Type: application/json
+
+{
+    "email": "cristiano.ronaldo@iteso.mx",
+    "password": "portugal"
+}
+
+###
+GET {{wishlists}}/my-wishlist
+x-token: 
+
+###
+PUT {{wishlists}}/my-wishlist/add/UoVJng1Dcv
+x-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NjNlNzIzMWY0NDVjNmY5OTUzYzhjMGMiLCJ1dWlkIjoiR01Fb21HNWs4eCIsImVtYWlsIjoiY3Jpc3RpYW5vLnJvbmFsZG9AaXRlc28ubXgiLCJpYXQiOjE3MTU0NDUxNTYsImV4cCI6MTcxNTQ0ODc1Nn0.m2Sco6A5zXGmWbYupbGfwkncCXx7g4GW4qcGJUHMf5Y
+
+###
+PUT {{wishlists}}/my-wishlist/remove/UoVJng1Dcv
+x-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NjNlNzIzMWY0NDVjNmY5OTUzYzhjMGMiLCJ1dWlkIjoiR01Fb21HNWs4eCIsImVtYWlsIjoiY3Jpc3RpYW5vLnJvbmFsZG9AaXRlc28ubXgiLCJpYXQiOjE3MTU0NDUxNTYsImV4cCI6MTcxNTQ0ODc1Nn0.m2Sco6A5zXGmWbYupbGfwkncCXx7g4GW4qcGJUHMf5Y
+
+### testing creating a user
+POST {{users}}
+Content-Type: application/json
+
+{
+    "name": "test name",
+    "location": "test location",
+    "email": "test email",
+    "password": "pass"
+}
+
+###
+POST {{auth}}/login
+Content-Type: application/json
+
+{
+    "email": "test email",
+    "password": "pass"
+}
+
+###
+POST {{pets}}
+Content-Type: application/json
+x-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NjNmODZkMmYxOTQwODZmYjFmNGVkZTEiLCJ1dWlkIjoiellKYzViRW9DUSIsImVtYWlsIjoidGVzdCBlbWFpbCIsImlhdCI6MTcxNTQzOTMxNCwiZXhwIjoxNzE1NDQyOTE0fQ.n-gfsZXAidlRA6Dpx_VXVV-4-LTQ5XClDd07huHXujw
+
+{
+    "name": "test",
+    "description": "Very active and energetic dog.",
+    "breed": "Jack Russell",
+    "age": 6,
+    "ownerEmail": "test email",
+    "weight": 18,
+    "location": "CDMX",
+    "character": "Active",
+    "conditions": "Healthy",
+    "vaccinations": "Up to date"
+}
+
+###
+POST {{auth}}/login
+Content-Type: application/json
+
+{
+    "email": "cristiano.ronaldo@iteso.mx",
+    "password": "portugal"
+}
+
+###
+PUT {{users}}
+Content-Type: application/json
+x-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NjNlNzIzMWY0NDVjNmY5OTUzYzhjMGMiLCJ1dWlkIjoiR01Fb21HNWs4eCIsImVtYWlsIjoiY3Jpc3RpYW5vLnJvbmFsZG9AaXRlc28ubXgiLCJpYXQiOjE3MTU0Njg1MjIsImV4cCI6MTcxNTQ3MjEyMn0._fumAgarQw4YMBH-RMBHfvMVYR710-aZkIMoHs6B5Ro
+
+{
+    "name": "Cristiano Ronaldo",
+    "location": "Mexico"
+}
+
+###
+GET {{wishlists}}/my-wishlist
+x-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NjNlNzIzMWY0NDVjNmY5OTUzYzhjMGMiLCJ1dWlkIjoiR01Fb21HNWs4eCIsImVtYWlsIjoiY3Jpc3RpYW5vLnJvbmFsZG9AaXRlc28ubXgiLCJpYXQiOjE3MTU0Mzk3MTYsImV4cCI6MTcxNTQ0MzMxNn0.MUD3RoPWiwVY6UOsJX6zlj0Po9dPccx8MtVvw7LBy2k
+
+###
+PUT {{wishlists}}/my-wishlist/add/PF5-zNqZ1S
+x-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NjNlNzIzMWY0NDVjNmY5OTUzYzhjMGMiLCJ1dWlkIjoiR01Fb21HNWs4eCIsImVtYWlsIjoiY3Jpc3RpYW5vLnJvbmFsZG9AaXRlc28ubXgiLCJpYXQiOjE3MTU0NDU0ODIsImV4cCI6MTcxNTQ0OTA4Mn0.SZb6mMznPYmHCfaxr8HO9IMduje1FAhl9CQ7_oXxDPA
+
+### delete user
+DELETE {{users}}
+x-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NjNmODZkMmYxOTQwODZmYjFmNGVkZTEiLCJ1dWlkIjoiellKYzViRW9DUSIsImVtYWlsIjoidGVzdCBlbWFpbCIsImlhdCI6MTcxNTQ0MDI5NywiZXhwIjoxNzE1NDQzODk3fQ.YkdjtG0GWfO07V_5OU3geDVPkdyDcMdk1NzDhiqPK50
